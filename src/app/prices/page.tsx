@@ -14,6 +14,17 @@ function CheckItem({ children }: { children: React.ReactNode }) {
   );
 }
 
+const showpassSteps = [
+  { image: "/showpass/step-1.png", text: "Once your order is purchased, tap Orders at the bottom bar." },
+  { image: "/showpass/step-2.png", text: "Tap My Orders." },
+  { image: "/showpass/step-3.png", text: "Tap View Order on your membership." },
+  { image: "/showpass/step-4.png", text: "Scroll down to find your QR code." },
+  { image: "/showpass/step-5.png", text: "To add your membership to your wallet, scroll down further." },
+  { image: "/showpass/step-6.png", text: "Tap Add to Apple Wallet (or Google Wallet)." },
+  { image: "/showpass/step-7.png", text: "Open your wallet app and find the Showpass membership." },
+  { image: "/showpass/step-8.png", text: "Tap the membership to show your QR code at check-in." },
+];
+
 export default function PricesPage() {
   return (
     <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 bg-cream">
@@ -50,12 +61,6 @@ export default function PricesPage() {
             variant="primary"
           >
             Buy a Membership
-          </Button>
-          <Button
-            href="https://www.bouncelife.com/organizations/66e09dfa67d86b2c13b88831?membership-required=false"
-            variant="secondary"
-          >
-            Book a Drop-In Class
           </Button>
         </div>
       </div>
@@ -150,6 +155,92 @@ export default function PricesPage() {
               Fill this out after purchasing your membership
             </p>
           </a>
+        </Card>
+
+        {/* Non-UBC Students */}
+        <Card hover={false} className="bg-white mb-12">
+          <h3 className="text-2xl font-bold text-ink mb-2">
+            Non-UBC Students
+          </h3>
+          <p className="text-ink/70 mb-6">
+            Not a UBC student? You&apos;re welcome too! Non-UBC memberships and
+            drop-ins are priced at 1.5x the UBC rate.
+          </p>
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
+            <div className="bg-cream p-4 rounded-lg border-2 border-ink/10">
+              <h4 className="text-xl font-bold text-center mb-3 text-ink">
+                Annual Membership
+              </h4>
+              <p className="text-center">
+                <span className="text-denim font-black text-xl">$97.50</span>
+              </p>
+            </div>
+            <div className="bg-cream p-4 rounded-lg border-2 border-ink/10">
+              <h4 className="text-xl font-bold text-center mb-3 text-ink">
+                Term Membership
+              </h4>
+              <p className="text-center">
+                <span className="text-denim font-black text-xl">$67.50</span>
+              </p>
+            </div>
+            <div className="bg-cream p-4 rounded-lg border-2 border-ink/10">
+              <h4 className="text-xl font-bold text-center mb-3 text-ink">
+                Drop-In
+              </h4>
+              <p className="text-center">
+                <span className="text-denim font-black text-xl">$10.50 per class</span>
+              </p>
+            </div>
+          </div>
+          <Button
+            href="https://www.showpass.com/membership-non-ubc-students/"
+            variant="primary"
+          >
+            Buy a Non-UBC Membership
+          </Button>
+          <a
+            href="#" // TODO: replace with the non-UBC form link
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block bg-cream hover:bg-lightyellow/30 p-4 rounded-lg border-2 border-ink/15 hover:border-ink transition-colors duration-150 mt-6"
+          >
+            <h4 className="font-bold text-ink mb-1">Non-UBC Membership Form</h4>
+            <p className="text-sm text-ink/60">
+              Fill this out after purchasing your membership
+            </p>
+          </a>
+        </Card>
+
+        {/* How to Use Showpass Membership */}
+        <Card hover={false} className="bg-white mb-12">
+          <h3 className="text-2xl font-bold text-ink mb-2">
+            How to Use Your Showpass Membership
+          </h3>
+          <p className="text-ink/70 mb-8">
+            Your membership QR code is what gets you into class. Here&apos;s how
+            to find it in the Showpass app.
+          </p>
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {showpassSteps.map((step, index) => (
+              <li
+                key={step.image}
+                className="bg-cream p-4 rounded-lg border-2 border-ink/10 flex flex-col"
+              >
+                <div className="w-full h-72 flex items-center justify-center mb-4">
+                  <img
+                    src={step.image}
+                    alt={`Showpass step ${index + 1}: ${step.text}`}
+                    loading="lazy"
+                    className="max-h-full w-auto object-contain rounded-md"
+                  />
+                </div>
+                <p className="text-sm text-ink">
+                  <span className="font-black text-denim">{index + 1}.</span>{" "}
+                  {step.text}
+                </p>
+              </li>
+            ))}
+          </ol>
         </Card>
       </div>
 

@@ -81,6 +81,9 @@ export default function EventsPage() {
       >
         Our Events
       </motion.h1>
+      <p className="text-center text-ink/70 max-w-3xl mx-auto -mt-6 mb-10">
+        Our events are open to non-UBC students too!
+      </p>
 
       {/* Upcoming Events */}
       <div className="mb-16">
